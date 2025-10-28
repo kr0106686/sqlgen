@@ -1,0 +1,12 @@
+tables:
+  users:
+    id: SERIAL PRIMARY KEY
+    name: TEXT NOT NULL
+    email: TEXT UNIQUE
+    created_at: TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+  posts:
+    id: SERIAL PRIMARY KEY
+    title: TEXT NOT NULL
+    body: TEXT
+    user_id: INT REFERENCES users(id)
